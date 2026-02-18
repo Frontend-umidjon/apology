@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Мехрибан, прости меня...</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body {
+    background: linear-gradient(180deg, #0f0f14 0%, #1c1c2e 100%);
+  }
+
+  .glow {
+    text-shadow: 0 0 18px rgba(255, 80, 120, 0.7);
+  }
+
+  .fade-up {
+    animation: fadeUp 1.2s ease forwards;
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .heart {
+    position: absolute;
+    color: rgba(255, 70, 120, 0.25);
+    animation: float 8s linear infinite;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh) scale(0.6); }
+    to { transform: translateY(-10vh) scale(1); }
+  }
+</style>
+</head>
+<body class="flex items-center justify-center min-h-screen text-white px-6">
+
+<div class="text-center max-w-md w-full">
+
+  <h1 class="text-4xl font-bold mb-6 text-pink-500 glow fade-up">
+    Мехрибан...
+  </h1>
+
+  <div id="letter" class="text-lg text-gray-100 leading-relaxed min-h-[160px]"></div>
+
+  <button onclick="forgive()" 
+    class="mt-8 bg-pink-500 hover:bg-pink-600 active:scale-95 transition px-8 py-3 rounded-2xl text-lg font-semibold shadow-lg fade-up">
+    Я правда раскаиваюсь
+  </button>
+
+  <p id="response" class="mt-6 text-pink-400 text-lg font-medium"></p>
+
+</div>
+
+<script>
+const text = `Я знаю, что тебе было больно.
+И я понимаю почему.
+
+Когда ты увидела меня в том чате,
+это выглядело неправильно.
+И я должен был подумать о твоих чувствах раньше.
+
+Мне важно не оправдаться,
+а быть честным.
+
+Ты для меня важна.
+И мысль о том, что я причинил тебе сомнение,
+тяжёлая для меня.
+
+Я хочу быть тем,
+кому ты можешь доверять спокойно.
+
+Если ты дашь мне шанс —
+я докажу это поступками.`;
+
+let i = 0;
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("letter").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 28);
+  }
+}
+typeWriter();
+
+function forgive() {
+  document.getElementById("response").innerText =
+    "Спасибо, что читаешь это. Я правда хочу всё исправить ❤️";
+}
+
+for (let j = 0; j < 12; j++) {
+  const heart = document.createElement("div");
+  heart.innerHTML = "♥";
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+  heart.style.fontSize = (14 + Math.random() * 18) + "px";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
